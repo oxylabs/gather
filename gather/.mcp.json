@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "net": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${CLAUDE_PLUGIN_ROOT}/engine",
+        "--with-editable",
+        "${CLAUDE_PLUGIN_ROOT}/engine",
+        "dsb-net"
+      ],
+      "env": {
+        "DSB_WEB_API_KEY": "${user_config.web_api_key}",
+        "DSB_MAX_CONCURRENCY": "${user_config.max_concurrency}",
+        "DSB_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}",
+        "DSB_HOST": "claude-code"
+      }
+    },
+    "lab": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${CLAUDE_PLUGIN_ROOT}/engine",
+        "--with-editable",
+        "${CLAUDE_PLUGIN_ROOT}/engine",
+        "dsb-lab"
+      ],
+      "env": {
+        "DSB_MAX_CONCURRENCY": "${user_config.max_concurrency}",
+        "DSB_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}"
+      },
+      "alwaysLoad": true
+    }
+  }
+}

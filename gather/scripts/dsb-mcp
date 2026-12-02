@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Gather MCP servers for Codex (`dsb-mcp net|lab`); Claude Code starts them from .mcp.json instead.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+case "${1:-}" in
+  net|lab) ;;
+  *) echo "usage: dsb-mcp net|lab" >&2; exit 2 ;;
+esac
+server="$1"
+shift
+export DSB_PLUGIN_DATA="${DSB_PLUGIN_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/dataset-builder}"
+export CLAUDE_PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$ROOT}"
+# A running Codex server records its installed engine. Reuse that environment before uvx touches its cache,
+# which can be unreadable in the command sandbox. Never reuse an environment belonging to another copy.
+if { read -r engine && read -r dsb; } 2>/dev/null < "$DSB_PLUGIN_DATA/codex-engine"; then
+  if [ "$engine" = "$(cd "$ROOT/engine" && pwd -P)" ]; then
+    case "$dsb" in
+      /*)
+        executable="${dsb%/*}/dsb-$server"
+        [ -f "$executable" ] && [ -x "$executable" ] && exec "$executable" "$@"
+        ;;
+    esac
+  fi
+fi
+# A first start, a different plugin copy or a removed environment still needs the normal uv bootstrap.
+command -v uvx >/dev/null 2>&1 || { echo "Gather needs uv: https://docs.astral.sh/uv/getting-started/installation/" >&2; exit 127; }
+exec uvx --quiet --from "$ROOT/engine" --with-editable "$ROOT/engine" "dsb-$server" "$@"

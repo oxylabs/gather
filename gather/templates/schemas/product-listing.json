@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product listing",
+  "type": "object",
+  "description": "Product listing / category / search results page",
+  "properties": {
+    "products": {
+      "type": "array",
+      "description": "Product cards or rows visible on the listing page",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Product name or title"
+          },
+          "price": {
+            "type": "number",
+            "description": "Listed price as a number (no currency symbol)"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code, e.g. USD, EUR"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the product detail page"
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Primary product image"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Average rating score, if shown"
+          },
+          "review_count": {
+            "type": "number",
+            "description": "Number of reviews, if shown"
+          },
+          "availability": {
+            "type": "string",
+            "description": "Stock status, e.g. In stock, Out of stock"
+          }
+        }
+      }
+    }
+  },
+  "x-template": {
+    "id": "product-listing",
+    "label": "Product listing",
+    "description": "Category, search, or collection page with multiple product cards"
+  }
+}

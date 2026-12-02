@@ -1,0 +1,98 @@
+# {{dataset}}: crawler and parser pipeline
+
+A standalone export from Gather. Each site source has a crawler that discovers
+URLs (or a declarative discovery: sitemap, listing or URL list, which run.py runs itself)
+and a parser that turns each page into structured records. Pages are fetched
+through the Oxylabs Web API with the fetch profile pinned at export time.
+Target and SERP sources use a Web API dedicated scraper (`/v1/scrape/<endpoint>`), which returns
+parsed JSON; their `map.py` turns it into records. They are discovered from a URL/query list or a
+Web API search.
+
+## Sources
+
+{{sources_table}}
+
+## Credentials
+
+Set them in the environment. Nothing secret is stored in this project.
+
+| Variable | Description |
+|----------|-------------|
+| `OXYLABS_WEB_API_KEY` | Oxylabs Web API key, sent as a Bearer token (Web Scraper API credentials do not work) |
+| `OXYLABS_BASE_URL` | Optional; default `https://webapi.oxylabs.io` |
+| `MAX_CONCURRENCY` | Concurrent page fetches while parsing (default 8) |
+| `CRAWLER_CONCURRENCY` | Concurrent page fetches while crawling (default 25) |
+
+A local `.env` file also works (`cp .env.example .env`, then fill it in; it is ignored by git and Docker,
+and `docker run --env-file .env` reads it).
+
+## Run with Python
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export OXYLABS_WEB_API_KEY=...
+python run.py --max-pages 5 --max-urls 50   # small trial
+python run.py                                # full run
+```
+
+## Run with Docker
+
+```bash
+docker build -t {{dataset}} .
+docker run --rm -e OXYLABS_WEB_API_KEY -v "$(pwd)/output:/app/output" {{dataset}} --max-urls 50
+```
+
+The image installs `requirements.txt`, which includes the package of the default output sink
+(`{{storage_type}}`). To use another sink in the container, uncomment `boto3` or `confluent-kafka` there before building.
+
+## Output
+
+| Path | Content |
+|------|---------|
+| `output/<source>/discovered.jsonl` | URLs (or queries/IDs) found by discovery, one `{"url": ...}` per line |
+| `output/<source>.jsonl` | Records, with `_source`, `_url` and `_fetched_at` |
+| `output/<source>.errors.jsonl` | Failed pages, with the `stage` (`fetch` or `parse`) and the error |
+| `output/<source>.kafka.offset` | Kafka sink only: how far `output/<source>.jsonl` is published |
+
+Listing pages that return a list produce one record per item.
+Running again resumes: URLs already in `output/<source>.jsonl` are skipped.
+
+## Output sinks
+
+`output/<source>.jsonl` is always written. `--storage-type` (default `{{storage_type}}`) also ships the
+records of each source after it finishes:
+
+| Type | What happens | Needs |
+|------|--------------|-------|
+| `local` | Nothing more | |
+| `s3` | Uploads `output/<source>.jsonl` to `s3://$S3_BUCKET/$S3_KEY` | `pip install boto3` |
+| `kafka` | Publishes the records not published yet to `$KAFKA_TOPIC` (a failed publish is retried by the next run) | `pip install confluent-kafka` |
+
+| Variable | Description |
+|----------|-------------|
+| `S3_BUCKET` | Target bucket (required for `s3`) |
+| `S3_KEY` | Object key; `{source}` is replaced by the source name (default `{source}.jsonl`) |
+| `AWS_DEFAULT_REGION` | Bucket region |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials (otherwise the default AWS credential chain) |
+| `KAFKA_BOOTSTRAP_SERVERS` | Brokers (default `localhost:9092`) |
+| `KAFKA_TOPIC` | Topic (default `parsed-results`) |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` (default), `SASL_PLAINTEXT` or `SASL_SSL` |
+| `KAFKA_SASL_MECHANISM`, `KAFKA_SASL_USERNAME`, `KAFKA_SASL_PASSWORD` | SASL settings |
+
+A sink failure is reported per source and makes `run.py` exit with 1; the local output is kept.
+
+## Options
+
+| Argument | Description |
+|----------|-------------|
+| `--source NAME` | Run only this source (repeatable) |
+| `--max-pages N` | Crawler page limit |
+| `--max-urls N` | URL limit per source |
+| `--skip-crawl` | Reuse the URLs from the previous crawl |
+| `--output-dir DIR` | Output directory (default `output`) |
+| `--concurrency N` | Concurrent fetches while parsing |
+| `--storage-type TYPE` | `local`, `s3` or `kafka` (see Output sinks) |
+
+Each crawler also runs on its own: `cd sources/<source>/crawler && python main.py --max-pages 5 --storage-type local`
+(`--storage-type s3` or `kafka` need the optional packages in `requirements.txt`).

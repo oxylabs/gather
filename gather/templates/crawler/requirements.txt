@@ -1,0 +1,6 @@
+httpx>=0.28.0
+beautifulsoup4>=4.11.0
+python-dotenv>=1.0.0
+# Only for --storage-type s3 / kafka:
+# boto3>=1.28.0
+# confluent-kafka>=2.3.0

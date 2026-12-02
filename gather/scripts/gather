@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Gather engine CLI: runs the bundled engine with uv (no install step).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NO_UV="Gather needs uv: https://docs.astral.sh/uv/getting-started/installation/"
+# This subcommand is used only after the user has chosen to install uv.
+if [ "$1" = "install-uv" ]; then
+  if command -v uvx >/dev/null 2>&1; then
+    exec uvx --version
+  fi
+  installer=$(mktemp) || exit 1
+  trap 'rm -f "$installer"' EXIT
+  curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL -o "$installer" https://astral.sh/uv/install.sh || exit $?
+  sh "$installer" || exit $?
+  if command -v uvx >/dev/null 2>&1; then
+    uvx --version
+    exit $?
+  fi
+  echo "Installer finished. Open a new terminal, verify uvx --version, restart the CLI there and retry Gather start."
+  exit 0
+fi
+# `status --brief` feeds the skills' status line: there the start skill reads the hint and guides the install.
+if ! command -v uvx >/dev/null 2>&1; then
+  if [ "$1 $2" = "status --brief" ]; then
+    echo "$NO_UV"
+    echo "This session cannot find uvx on PATH."
+    echo "Ask the user: Would you like me to install uv for you? Wait for their choice."
+    exit 0
+  fi
+  echo "$NO_UV" >&2; exit 127
+fi
+# The engine finds templates/ through CLAUDE_PLUGIN_ROOT (hooks get it; plain shells may not).
+export CLAUDE_PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$ROOT}"
+# Credential fingerprints written by the net server, for the export secret scan.
+export DSB_PLUGIN_DATA="${DSB_PLUGIN_DATA:-${CLAUDE_PLUGIN_DATA:-}}"
+# Codex's sandbox can't write uv's cache (2026-11-17: "Failed to initialize cache at ~/.cache/uv ... Operation not
+# permitted"): run the `dsb` the lab server recorded (mcp_lab.note_engine_for_sandbox), if it is this engine's.
+if [ -n "${CODEX_SANDBOX:-}${CODEX_SANDBOX_NETWORK_DISABLED:-}" ]; then
+  export DSB_PLUGIN_DATA="${DSB_PLUGIN_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/dataset-builder}"
+  { read -r engine && read -r dsb; } 2>/dev/null < "$DSB_PLUGIN_DATA/codex-engine"
+  [ -n "$engine" ] && [ "$engine" = "$(cd "$ROOT/engine" && pwd -P)" ] && [ -x "$dsb" ] && exec "$dsb" "$@"
+fi
+# --with-editable: uvx caches environments per resolution and never notices edits to a local path.
+exec uvx --quiet --from "$ROOT/engine" --with-editable "$ROOT/engine" gather "$@"

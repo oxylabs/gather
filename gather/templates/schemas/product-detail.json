@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product detail",
+  "type": "object",
+  "description": "Product detail / PDP page",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Product name or title"
+    },
+    "price": {
+      "type": "number",
+      "description": "Current price as a number (no currency symbol)"
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 currency code"
+    },
+    "description": {
+      "type": "string",
+      "description": "Full product description"
+    },
+    "sku": {
+      "type": "string",
+      "description": "SKU or product ID"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand or manufacturer name"
+    },
+    "images": {
+      "type": "array",
+      "description": "Product image URLs",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "rating": {
+      "type": "number",
+      "description": "Average customer rating"
+    },
+    "review_count": {
+      "type": "number",
+      "description": "Total number of reviews"
+    },
+    "availability": {
+      "type": "string",
+      "description": "Stock or delivery status"
+    },
+    "breadcrumbs": {
+      "type": "array",
+      "description": "Category breadcrumb trail",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specifications": {
+      "type": "array",
+      "description": "Key-value product specs or attributes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Attribute name"
+          },
+          "value": {
+            "type": "string",
+            "description": "Attribute value"
+          }
+        }
+      }
+    }
+  },
+  "x-template": {
+    "id": "product-detail",
+    "label": "Product detail",
+    "description": "Single product page (PDP) with full product information"
+  }
+}

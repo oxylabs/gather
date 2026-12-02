@@ -1,0 +1,17 @@
+{
+  "name": "dataset-builder",
+  "owner": {
+    "name": "Oxylabs",
+    "email": "support@oxylabs.io"
+  },
+  "metadata": {
+    "description": "Oxylabs Gather plugin for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "gather",
+      "source": "./gather",
+      "description": "Gather builds web datasets and data-acquisition pipelines with the Oxylabs Web API"
+    }
+  ]
+}

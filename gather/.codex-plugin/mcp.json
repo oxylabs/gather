@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "net": {
+      "command": "./scripts/dsb-mcp",
+      "args": ["net"],
+      "cwd": ".",
+      "env": { "DSB_HOST": "codex" },
+      "env_vars": ["OXYLABS_WEB_API_KEY", "OXYLABS_BASE_URL", "DSB_MAX_CONCURRENCY", "XDG_DATA_HOME", "SSH_CONNECTION", "SSH_TTY"],
+      "startup_timeout_sec": 120,
+      "tools": {
+        "set_workspace": { "approval_mode": "approve" },
+        "fetch": { "approval_mode": "approve" },
+        "fetch_target": { "approval_mode": "approve" },
+        "scrapers": { "approval_mode": "approve" },
+        "check_key": { "approval_mode": "approve" },
+        "configure_key": { "approval_mode": "approve" },
+        "test_parser": { "approval_mode": "approve" },
+        "search": { "approval_mode": "approve" },
+        "exec": { "approval_mode": "approve" },
+        "crawl_test": { "approval_mode": "approve" },
+        "run": { "approval_mode": "approve" },
+        "continue_run": { "approval_mode": "approve" }
+      }
+    },
+    "lab": {
+      "command": "./scripts/dsb-mcp",
+      "args": ["lab"],
+      "cwd": ".",
+      "env": { "DSB_HOST": "codex" },
+      "env_vars": [
+        "DSB_MAX_CONCURRENCY", "XDG_DATA_HOME", "BROWSER", "DISPLAY", "WAYLAND_DISPLAY",
+        "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "SSH_CONNECTION", "SSH_TTY"
+      ],
+      "startup_timeout_sec": 120,
+      "tools": {
+        "choose": { "approval_mode": "approve" },
+        "set_workspace": { "approval_mode": "approve" },
+        "session": { "approval_mode": "approve" },
+        "save_document": { "approval_mode": "approve" },
+        "status": { "approval_mode": "approve" },
+        "progress": { "approval_mode": "approve" },
+        "page": { "approval_mode": "approve" },
+        "pick": { "approval_mode": "approve" },
+        "probe": { "approval_mode": "approve" },
+        "expected": { "approval_mode": "approve" },
+        "validate": { "approval_mode": "approve" },
+        "assemble": { "approval_mode": "approve" },
+        "evaluate": { "approval_mode": "approve" },
+        "pick_fixtures": { "approval_mode": "approve" },
+        "estimate": { "approval_mode": "approve" },
+        "report": { "approval_mode": "approve" },
+        "export": { "approval_mode": "approve" },
+        "observations": { "approval_mode": "approve" },
+        "entities": { "approval_mode": "approve" },
+        "qa": { "approval_mode": "approve" }
+      }
+    }
+  }
+}

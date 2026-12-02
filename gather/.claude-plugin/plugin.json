@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "gather",
+  "version": "2.3.1",
+  "description": "Gather builds web datasets and data-acquisition pipelines with the Oxylabs Web API: explore a site, generate a crawler and a tested parser, run it locally and export the data",
+  "author": { "name": "Oxylabs", "email": "support@oxylabs.io" },
+  "license": "MIT",
+  "keywords": ["dataset", "scraping", "crawler", "parser", "oxylabs", "web-api"],
+  "icon": "./.claude-plugin/icon.png",
+  "userConfig": {
+    "web_api_key": {
+      "type": "string",
+      "title": "Oxylabs Web API key",
+      "description": "Key of an Oxylabs Web API instance (dashboard.oxylabs.io), sent as a Bearer token. Web Scraper API keys and usernames do not work. Left empty, the plugin uses OXYLABS_WEB_API_KEY from the environment, and /gather:start walks you through the setup.",
+      "sensitive": true
+    },
+    "max_concurrency": {
+      "type": "number",
+      "title": "Max parallel requests",
+      "description": "Upper bound on concurrent Oxylabs Web API requests in local runs.",
+      "default": 8,
+      "min": 1,
+      "max": 100
+    }
+  }
+}

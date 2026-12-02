@@ -1,0 +1,20 @@
+{
+  "name": "gather",
+  "version": "2.3.1",
+  "description": "Gather builds web datasets and data-acquisition pipelines with the Oxylabs Web API: explore a site, generate a crawler and a tested parser, run it locally and export the data",
+  "author": { "name": "Oxylabs", "email": "support@oxylabs.io" },
+  "license": "MIT",
+  "keywords": ["dataset", "scraping", "crawler", "parser", "oxylabs", "web-api"],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "hooks": {},
+  "interface": {
+    "displayName": "Gather",
+    "shortDescription": "Build web datasets with the Oxylabs Web API",
+    "longDescription": "Say what data you want. Codex explores the site, asks which pages and fields you need and whether the first sample is right, then writes and tests a crawler and a parser, runs it on your machine and exports CSV, Parquet or JSONL.",
+    "developerName": "Oxylabs",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": ["$gather:start https://sandbox.oxylabs.io/products - title, price, 30 products, CSV"]
+  }
+}

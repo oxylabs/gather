@@ -1,0 +1,81 @@
+/* Oxylabs Proxima v4.0.20. Shared by the dashboard, the picker shadow root and standalone artifacts. */
+:root, :host {
+  color-scheme: light;
+  --bg: light-dark(#fff, #000);
+  --surface: light-dark(#fff, #2e2b31);
+  --surface-2: light-dark(#f6f5f6, #2e2b31);
+  --hover: light-dark(#fafafa, #52525c);
+  --text: light-dark(#000, #fff);
+  --muted: light-dark(#52525c, #adadb5);
+  --border: light-dark(#f0f0f1, rgb(255 255 255 / 10%));
+  --control-border: light-dark(#ebebed, rgb(255 255 255 / 25%));
+  --accent: light-dark(#0c0a0b, #fff);
+  --accent-text: light-dark(#fff, #000);
+  --primary-hover: light-dark(#2e2b31, #f6f5f6);
+  --ok: light-dark(#297144, #86eda7);
+  --ok-bg: light-dark(#e3fde9, #0f361e);
+  --warn: light-dark(#483111, #fadfbe);
+  --warn-bg: light-dark(#fdf4e8, #332109);
+  --bad: light-dark(#7f201e, #f8c4bf);
+  --bad-bg: light-dark(#fdf2f1, #470e0c);
+  --info: light-dark(#1b4b70, #b4d7f7);
+  --info-bg: light-dark(#eff6fd, #0b283e);
+  --dataset-text: light-dark(#5e4119, #1f1304);
+  --dataset-bg: light-dark(#fcedda, #f9d8b0);
+  --logo-filter: none;
+  --ui-font: "Instrument Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --code-font: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]), :host { color-scheme: dark; --logo-filter: invert(1); }
+}
+:root[data-theme="dark"] { color-scheme: dark; --logo-filter: invert(1); }
+
+.oxy-logo {
+  display: inline-block;
+  flex: none;
+  width: 112px;
+  height: 23px;
+  background: url("oxylabs.svg") left center / contain no-repeat;
+  filter: var(--logo-filter);
+}
+.oxy-masthead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  padding: 16px max(20px, calc((100% - 1232px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.oxy-product {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--dataset-bg);
+  color: var(--dataset-text);
+  font: 500 14px/20px var(--ui-font);
+}
+@media (max-width: 767px) {
+  .oxy-logo { width: 98px; height: 20px; }
+  .oxy-masthead { gap: 16px; }
+}
+:where(button, select, textarea, input, summary):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+:where(button, select, textarea, input) { font-family: inherit; }
+:where(button:not(:disabled), select) { cursor: pointer; }
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("instrument-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Code";
+  src: url("fira-code.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
