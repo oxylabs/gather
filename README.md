@@ -12,10 +12,10 @@ Run these commands in a terminal.
 
 ```sh
 claude plugin marketplace add oxylabs/gather
-claude plugin install gather@gather
+claude plugin install gather@datasets
 ```
 
-Open Claude Code in your project and enter `/gather:start`. To store your API key in Claude Code, run `/plugin configure gather@gather`, set `web_api_key`, and enter `/reload-plugins`.
+Open Claude Code in your project and enter `/gather:start`. To store your API key in Claude Code, run `/plugin configure gather@datasets`, set `web_api_key`, and enter `/reload-plugins`.
 
 ### Codex
 
@@ -23,14 +23,14 @@ Run these commands in a terminal.
 
 ```sh
 codex plugin marketplace add oxylabs/gather
-codex plugin add gather@gather
+codex plugin add gather@datasets
 ```
 
 Open Codex in your project and enter `$gather:start`. Choose **Project file** to create `.env.gather`. Gather adds the filename to the project’s `.gitignore` and gives you an editor command. Paste the key after `OXYLABS_WEB_API_KEY=`, save, and tell Codex you’re ready. Existing projects can still use `.env.dsb` when `.env.gather` is absent.
 
 Both clients can also read `OXYLABS_WEB_API_KEY` from the environment in which you launch them.
 
-If you installed an earlier version from the old marketplace, disable that installation before enabling `gather@gather`. In Claude Code, re-enter any key saved under the old plugin ID with `/plugin configure gather@gather`.
+If you installed an earlier version from the old marketplace, disable that installation before enabling `gather@datasets`. In Claude Code, re-enter any key saved under the old plugin ID with `/plugin configure gather@datasets`.
 
 ## Build a dataset
 

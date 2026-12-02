@@ -1,6 +1,6 @@
 {
   "name": "gather",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "description": "Gather builds web datasets and data-acquisition pipelines with the Oxylabs Web API: explore a site, generate a crawler and a tested parser, run it locally and export the data",
   "author": { "name": "Oxylabs", "email": "support@oxylabs.io" },
   "license": "MIT",
