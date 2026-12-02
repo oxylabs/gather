@@ -21,7 +21,7 @@ from dsb.workspace import Workspace, atomic_write, atomic_write_json, ensure_git
 KEY_FILE = ".env.gather"
 LEGACY_KEY_FILE = ".env.dsb"
 KEY_NAME = "OXYLABS_WEB_API_KEY"
-CONFIGURE_HINT = "/plugin configure gather@dataset-builder"
+CONFIGURE_HINT = "/plugin configure gather@gather"
 EXPORT_KEY = "`export OXYLABS_WEB_API_KEY=<your key>`"
 CODEX_KEY_SETUP = (f"Run `$gather:start` in Codex. Choose the project {KEY_FILE} file and Gather "
                    "creates OXYLABS_WEB_API_KEY= for you to fill in, or paste the key into the chat for this session.")

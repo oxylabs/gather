@@ -1,6 +1,6 @@
 [project]
 name = "oxylabs-dataset-builder"
-version = "2.3.1"
+version = "2.3.2"
 description = "Engine for the Gather Claude Code plugin (Oxylabs Web API)"
 requires-python = ">=3.11"
 dependencies = [

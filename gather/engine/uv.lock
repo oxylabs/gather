@@ -492,7 +492,7 @@ wheels = [
 
 [[package]]
 name = "oxylabs-dataset-builder"
-version = "2.3.1"
+version = "2.3.2"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
